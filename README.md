@@ -10,6 +10,14 @@ PromptRank is a terminal-style prompt quiz that helps users test their prompting
 - Generates a profile and Prompt IQ result
 - Supports `Turkish`, `English`, and `Spanish`
 
+## Why This Repo Is Useful
+
+This repo is not only the quiz app itself. It also includes reusable prompt-writing guidance for people who want to improve how they write prompts in real projects.
+
+- Broader prompt evaluation logic in [js/scorer.js](/Users/pc/Desktop/brain-storming/js/scorer.js)
+- A reusable prompt writing reference in [PROMPT_GUIDE.md](/Users/pc/Desktop/brain-storming/PROMPT_GUIDE.md)
+- A static app that can be forked, customized, or embedded into learning content
+
 ## How Users Use It
 
 1. Open the app in a browser
@@ -53,6 +61,23 @@ Then open `http://localhost:8000`.
 - Language selection is saved in local storage
 - The app is fully client-side
 - `html2canvas` is used for PNG export
+
+## Prompt Evaluation Criteria
+
+PromptRank now evaluates more than just basic structure. The scoring logic looks for signals such as:
+
+- role definition
+- context quality
+- target audience clarity
+- output format specificity
+- constraints and limits
+- success criteria and metrics
+- reasoning and trade-off requests
+- verification and validation language
+- technical depth
+- edge cases and fallback thinking
+
+For the full reusable guide, see [PROMPT_GUIDE.md](/Users/pc/Desktop/brain-storming/PROMPT_GUIDE.md).
 
 ## Live Version
 
