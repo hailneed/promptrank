@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptRank</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>?</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+</head>
+<body>
+  <div class="terminal-window">
+    <div class="terminal-titlebar">
+      <div class="terminal-dot dot-red"></div>
+      <div class="terminal-dot dot-yellow"></div>
+      <div class="terminal-dot dot-green"></div>
+      <div class="terminal-title">promptrank - bash - 80x24</div>
+      <select id="language-select" class="language-select" aria-label="Language">
+        <option value="tr">TR</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+      </select>
+    </div>
+    <div class="terminal-body">
+      <div id="screen-landing" class="screen active">
+        <pre class="landing-ascii">
+██████╗ ██████╗  ██████╗ ███╗   ███╗██████╗ ████████╗
+██╔══██╗██╔══██╗██╔═══██╗████╗ ████║██╔══██╗╚══██╔══╝
+██████╔╝██████╔╝██║   ██║██╔████╔██║██████╔╝   ██║
+██╔═══╝ ██╔══██╗██║   ██║██║╚██╔╝██║██╔═══╝    ██║
+██║     ██║  ██║╚██████╔╝██║ ╚═╝ ██║██║        ██║
+╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚═╝     ╚═╝╚═╝        ╚═╝
+
+██████╗  █████╗ ███╗   ██╗██╗  ██╗
+██╔══██╗██╔══██╗████╗  ██║██║ ██╔╝
+██████╔╝███████║██╔██╗ ██║█████╔╝
+██╔══██╗██╔══██║██║╚██╗██║██╔═██╗
+██║  ██║██║  ██║██║ ╚████║██║  ██╗
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝</pre>
+        <div class="beta-badge-wrapper"><span class="beta-badge">BETA</span></div>
+        <div class="coming-soon-box"><span class="t-yellow">?</span> <span id="coming-soon-label" class="t-white"></span> <span id="coming-soon-text" class="t-cyan"></span></div>
+        <div class="landing-info">
+          <div class="terminal-line"><span id="landing-tagline" class="t-comment"></span></div>
+          <div class="terminal-line"><span class="t-comment"># ------------------------------------------------</span></div>
+          <div class="terminal-line">&nbsp;</div>
+          <div class="terminal-line"><span class="t-yellow">$</span> <span class="t-white">cat</span> about.txt</div>
+          <div class="terminal-line"><span id="about-line-1" class="t-white"></span></div>
+          <div class="terminal-line"><span id="about-line-2" class="t-white"></span></div>
+          <div class="terminal-line"><span id="about-line-3" class="t-white"></span></div>
+          <div class="terminal-line">&nbsp;</div>
+          <div class="terminal-line"><span class="t-yellow">$</span> <span class="t-white">ls</span> features/</div>
+          <div class="terminal-line"><span id="features-line" class="t-cyan"></span></div>
+          <div class="terminal-line">&nbsp;</div>
+          <div class="terminal-line"><span class="t-yellow">$</span> <span class="t-green">./start.sh</span><span class="cursor-blink"></span></div>
+        </div>
+        <button id="btn-start" class="btn-terminal"></button>
+      </div>
+      <div id="screen-challenge" class="screen">
+        <div class="challenge-progress">
+          <span id="progress-label" class="t-comment"></span>
+          <div id="progress-blocks" class="progress-blocks"></div>
+          <span id="progress-text" class="t-gray-light"></span>
+        </div>
+        <div id="challenge-content">
+          <div class="terminal-line"><span class="t-yellow">$</span> <span class="t-white">cat</span> mission.txt</div>
+          <div class="terminal-line">&nbsp;</div>
+          <div class="terminal-line"><span id="scenario-icon"></span><span id="scenario-title" class="t-bold t-green"></span></div>
+          <div id="scenario-mission" class="mission-box"><p class="mission-text"></p></div>
+          <div class="terminal-line"><span class="t-yellow">$</span> <span class="t-white">select</span> best_prompt</div>
+          <div class="terminal-line"><span id="select-hint" class="t-comment"></span></div>
+          <div class="terminal-line">&nbsp;</div>
+          <div id="options-container" class="options-container"></div>
+          <div id="custom-option" class="option-item option-custom" data-option-id="custom"><span class="option-key">[E]</span><span id="custom-option-label" class="option-text t-cyan"></span></div>
+          <div id="custom-input-area" class="custom-input-area" style="display:none;">
+            <textarea id="custom-prompt" class="custom-prompt-input"></textarea>
+            <div class="custom-prompt-footer"><span class="t-comment"><span id="custom-char-count">0</span> <span id="char-label"></span></span></div>
+          </div>
+          <div style="overflow:hidden;"><button id="btn-next" class="btn-next" disabled></button></div>
+        </div>
+      </div>
+      <div id="screen-analysis" class="screen"><div id="analysis-lines" class="analysis-lines"></div></div>
+      <div id="screen-result" class="screen">
+        <div class="terminal-line"><span class="t-yellow">$</span> <span class="t-white">cat</span> results.txt</div>
+        <div class="terminal-line"><span id="result-intro" class="t-comment"></span></div>
+        <div id="result-card" class="result-card-terminal"></div>
+        <div id="custom-tips-section" class="custom-tips-section" style="display:none;"></div>
+        <div class="result-actions">
+          <button id="btn-download" class="btn-result"></button>
+          <button id="btn-share" class="btn-result btn-share-x"></button>
+        </div>
+        <button id="btn-restart" class="btn-restart-term"></button>
+      </div>
+    </div>
+  </div>
+  <script src="js/i18n.js"></script>
+  <script src="js/scenarios.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/scorer.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
