@@ -54,6 +54,8 @@ Then open `http://localhost:8000`.
 - The app is fully client-side
 - `html2canvas` is used for PNG export
 
-## Suggested Next Step
+## Live Version
 
-If this repo will be public-facing, the next practical step is to publish it with GitHub Pages, Vercel, or Netlify so users can access it without downloading the project.
+PromptRank is available on GitHub Pages:
+
+- `https://hailneed.github.io/promptrank/`
